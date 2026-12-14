@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Dashboard portfolio of Abhishek H G, shown with sample data.">
+<title>Abhishek HG Dashboard Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column up to 1160px; an intro band, then one case per dashboard with the text beside the screens, stacking on phones. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#18212f; --muted:#566476; --line:#d9e0e8;
+  --navy:#0f2a4a; --on-navy:#ffffff; --accent:#1f6f8b; --chip:#eef2f6;
+  --note-bg:#fff5df; --note-ink:#6f4b00; --note-line:#efd8a5;
+  --frame:#e9eef3; --dot:#c6d0db; --device:#1b2431; --scrim:rgba(8,14,22,.86); --on-scrim:#ffffff;
+  --shadow:0 1px 2px rgba(15,42,74,.06),0 12px 32px rgba(15,42,74,.08);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b121b; --surface:#121c28; --ink:#e4ebf3; --muted:#9aaabc; --line:#243241;
+  --navy:#dbe8f6; --on-navy:#0b121b; --accent:#62b6d3; --chip:#182533;
+  --note-bg:#30260e; --note-ink:#f0d08a; --note-line:#52411b;
+  --frame:#1a2633; --dot:#3a4a5c; --device:#05090e; --scrim:rgba(0,0,0,.88); --on-scrim:#ffffff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b121b; --surface:#121c28; --ink:#e4ebf3; --muted:#9aaabc; --line:#243241;
+  --navy:#dbe8f6; --on-navy:#0b121b; --accent:#62b6d3; --chip:#182533;
+  --note-bg:#30260e; --note-ink:#f0d08a; --note-line:#52411b;
+  --frame:#1a2633; --dot:#3a4a5c; --device:#05090e; --scrim:rgba(0,0,0,.88); --on-scrim:#ffffff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35); color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.intro{padding-block:52px 30px}
+.eyebrow,.who,.lbl{font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow,.who{color:var(--accent)}
+.lbl{color:var(--muted);margin:20px 0 6px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.025em;color:var(--navy);margin:10px 0 8px;text-wrap:balance}
+.role{font-size:17px;font-weight:500;color:var(--accent)}
+.lede{font-size:clamp(17px,2.2vw,20px);line-height:1.5;max-width:60ch;margin:22px 0 12px}
+.part{max-width:70ch;color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px}
+.note{display:inline-flex;align-items:center;gap:8px;background:var(--note-bg);color:var(--note-ink);border:1px solid var(--note-line);border-radius:8px;padding:7px 12px;font-size:14.5px}
+.li{font-size:15px;font-weight:500}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
+.case{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;padding-block:44px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.case h2{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.015em;color:var(--navy);margin:8px 0 0;text-wrap:balance}
+.case p{margin:0}
+.case ul{margin:0;padding-left:20px}
+.case li{margin:0 0 7px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:var(--navy);color:var(--on-navy);text-decoration:none;font-weight:600;font-size:15px;border-radius:8px;padding:10px 16px}
+.btn:hover{opacity:.92}
+.hint{display:block;font-size:13.5px;color:var(--muted);margin-top:8px}
+.media{min-width:0}
+.window{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--frame);border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.phone{width:min(360px,100%);margin:0 auto;border:10px solid var(--device);border-radius:34px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+.phone .scr{height:620px;max-height:75vh;overflow-y:auto;overscroll-behavior:contain}
+.cap{font-size:14px;color:var(--muted);margin-top:10px;min-height:1.5em}
+.zoom{font-size:13px;color:var(--muted);margin:10px 0 0}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumbs button{width:128px;max-width:calc(33% - 7px);padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);cursor:pointer;opacity:.7}
+.thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.thumbs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;flex-direction:column}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--on-scrim);font-size:15px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.lb-top button{background:rgba(255,255,255,.14);color:var(--on-scrim);border:0;border-radius:8px;font:inherit;font-weight:600;padding:7px 12px;cursor:pointer}
+.lb-sc{flex:1;overflow:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));text-align:center}
+.lb-sc img{width:min(100%,1600px);height:auto;border-radius:6px}
+.lb-sc img.tall{width:min(100%,560px)}
+@media (max-width:900px){.case{grid-template-columns:1fr;gap:24px;padding-block:36px}.intro{padding-block:36px 22px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+[hidden]{display:none!important}
+.demo{padding:32px 28px 30px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.demo-url{font:500 13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:6px 10px;word-break:break-all}
+.demo-txt{color:var(--ink);font-size:16px}
+.demo-btn{display:inline-block;background:var(--accent);color:var(--on-navy);font-weight:600;font-size:15.5px;text-decoration:none;padding:11px 18px;border-radius:8px}
+.demo-btn:hover,.demo-btn:focus-visible{filter:brightness(1.08);text-decoration:underline}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <div class="eyebrow">Dashboard portfolio</div>
+    <h1>Abhishek H G</h1>
+    <div class="role">Executive Assistant to the CEO · Growth and Analytics · Dashboard Building</div>
+    <p class="lede">Dashboards and reports I designed and built in my current role, for the CEO of a security and facility services company with over 25,000 staff. Each one turns a long email, a spreadsheet or a manual report into one screen the CEO can act on.</p>
+    <p class="part">For each one I worked out what the CEO needed, designed the layout, set the rules for the data, checked the numbers against the source records and refined it through many rounds of feedback. I built them with AI tools, from the company&#x27;s own data: the site app, Excel files and Google Sheets.</p>
+    <div class="meta"><span class="note">Shown with sample data. Every name and number in this portfolio is invented; the layouts and features are the real ones.</span><a class="li" href="https://www.linkedin.com/in/abhi-hg">LinkedIn: linkedin.com/in/abhi-hg</a></div>
+    <ul class="toc" aria-label="Dashboards"><li><a href="#ceo-overview">CEO one-page overview</a></li><li><a href="#ceo-priorities">CEO priorities tracker</a></li><li><a href="#vacancy">Daily vacancy review</a></li><li><a href="#receivables">Outstanding payments</a></li><li><a href="#payments-kpi">Weekly payment trends</a></li><li><a href="#client">Client site dashboard</a></li><li><a href="#training">Training and site checks</a></li><li><a href="#packman">Client app attendance tracker</a></li><li><a href="#invoice-portal">Client invoice portal</a></li></ul>
+  </header>
+<section class="case" id="ceo-overview">
+  <div>
+    <div class="who">Updated twice a day  ·  for the CEO</div>
+    <h2>CEO one-page overview</h2>
+    <div class="lbl">The problem</div>
+    <p>Shortages, payments and escalations sat in separate dashboards and reports, so the CEO had no single answer to “are we doing better?” or to what needed her push this week.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>Vacancies and unpaid bills side by side: today’s figure, the change since last week and a week-by-week graph</li><li>This week’s priorities: missed deadlines and each leader’s open tasks, each with a proposed follow-up</li><li>The detail behind each figure sits behind an (i), and the page updates itself twice a day from the source data</li></ul>
+    
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button class="shot" aria-label="Open full size"><img src="img/ceo_overview-1-full.webp" data-full="img/ceo_overview-1-full.webp" width="1800" height="1125" alt="The one screen the CEO sees: the top half says whether things are getting better, the bottom half what to push this week" loading="lazy"></button></div><p class="cap">The one screen the CEO sees: the top half says whether things are getting better, the bottom half what to push this week</p><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="ceo-priorities">
+  <div>
+    <div class="who">Daily  ·  for the CEO&#x27;s office</div>
+    <h2>CEO priorities tracker</h2>
+    <div class="lbl">The problem</div>
+    <p>The CEO&#x27;s task list lived in a spreadsheet with no owners or follow-up dates, so nobody could see what was late or what to do first.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>A one-line verdict for the day and the one item to start with</li><li>The counts that matter: overdue items, items with no owner, client escalations and open shortages</li><li>Top priorities ranked by urgency, a view by region, and a searchable list of every item</li></ul>
+    
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button class="shot" aria-label="Open full size"><img src="img/ceo_priorities-1-full.webp" data-full="img/ceo_priorities-1-full.webp" width="1800" height="1331" alt="Overview: the day&#x27;s verdict, key counts, top priorities and the view by region" loading="lazy"></button></div><p class="cap">Overview: the day&#x27;s verdict, key counts, top priorities and the view by region</p><div class="thumbs"><button aria-pressed="true" data-src="img/ceo_priorities-1-full.webp" data-full="img/ceo_priorities-1-full.webp" data-w="1800" data-h="1331" data-cap="Overview: the day&#x27;s verdict, key counts, top priorities and the view by region" aria-label="Show: Overview: the day&#x27;s verdict, key counts, top priorities and the view by region"><img src="img/ceo_priorities-1-full.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/ceo_priorities-2-full.webp" data-full="img/ceo_priorities-2-full.webp" data-w="1800" data-h="1125" data-cap="All items, with status filters and search" aria-label="Show: All items, with status filters and search"><img src="img/ceo_priorities-2-full.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/ceo_priorities-3-full.webp" data-full="img/ceo_priorities-3-full.webp" data-w="1800" data-h="1125" data-cap="Item detail: owner, next step, source and when it was last checked" aria-label="Show: Item detail: owner, next step, source and when it was last checked"><img src="img/ceo_priorities-3-full.webp" alt="" loading="lazy"></button></div><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="vacancy">
+  <div>
+    <div class="who">Daily  ·  for the CEO</div>
+    <h2>Daily vacancy review</h2>
+    <div class="lbl">The problem</div>
+    <p>Guard shortages arrived as long daily emails from each region, so nobody could see where things were getting worse or who was fixing them.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>Critical shortages across all regions, ranked, from the site app&#x27;s daily records</li><li>A week-by-week view: sites short every day, sites that got worse, sites that got better</li><li>A ready-to-forward brief for the CEO, and checks on data quality and which regions reported</li></ul>
+    
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button class="shot" aria-label="Open full size"><img src="img/vacancy-1-full.webp" data-full="img/vacancy-1-full.webp" width="1800" height="1154" alt="National overview: critical shortages by region, with each region&#x27;s reporting status" loading="lazy"></button></div><p class="cap">National overview: critical shortages by region, with each region&#x27;s reporting status</p><div class="thumbs"><button aria-pressed="true" data-src="img/vacancy-1-full.webp" data-full="img/vacancy-1-full.webp" data-w="1800" data-h="1154" data-cap="National overview: critical shortages by region, with each region&#x27;s reporting status" aria-label="Show: National overview: critical shortages by region, with each region&#x27;s reporting status"><img src="img/vacancy-1-full.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/vacancy-2.webp" data-full="img/vacancy-2-full.webp" data-w="1800" data-h="1125" data-cap="Weekly review: is it improving, where to focus, and a ready brief for the CEO" aria-label="Show: Weekly review: is it improving, where to focus, and a ready brief for the CEO"><img src="img/vacancy-2.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/vacancy-3.webp" data-full="img/vacancy-3-full.webp" data-w="1800" data-h="1125" data-cap="Regional detail: the top shortage locations and every site to follow up" aria-label="Show: Regional detail: the top shortage locations and every site to follow up"><img src="img/vacancy-3.webp" alt="" loading="lazy"></button></div><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="receivables">
+  <div>
+    <div class="who">For the CEO and the collections team</div>
+    <h2>Outstanding payments</h2>
+    <div class="lbl">The problem</div>
+    <p>The CEO received a daily mail with a long table of raw amounts: no totals, no ageing and no priorities.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>A one-screen summary: total owed, how much is three or more months old, and the clients that matter most</li><li>Every client&#x27;s unpaid bills month by month, with search and a region picker</li><li>A follow-up call list for the collections team, and a plain-words page on how each number is counted</li></ul>
+    
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button class="shot" aria-label="Open full size"><img src="img/receivables-1-full.webp" data-full="img/receivables-1-full.webp" width="1800" height="1125" alt="Summary: total owed, money three or more months old, priority clients and collection priority" loading="lazy"></button></div><p class="cap">Summary: total owed, money three or more months old, priority clients and collection priority</p><div class="thumbs"><button aria-pressed="true" data-src="img/receivables-1-full.webp" data-full="img/receivables-1-full.webp" data-w="1800" data-h="1125" data-cap="Summary: total owed, money three or more months old, priority clients and collection priority" aria-label="Show: Summary: total owed, money three or more months old, priority clients and collection priority"><img src="img/receivables-1-full.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/receivables-2-full.webp" data-full="img/receivables-2-full.webp" data-w="1800" data-h="1125" data-cap="Clients by month: every client&#x27;s unpaid bills, month by month" aria-label="Show: Clients by month: every client&#x27;s unpaid bills, month by month"><img src="img/receivables-2-full.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/receivables-3-full.webp" data-full="img/receivables-3-full.webp" data-w="1800" data-h="1125" data-cap="Follow-up: who to call today, escalation levels and the latest update" aria-label="Show: Follow-up: who to call today, escalation levels and the latest update"><img src="img/receivables-3-full.webp" alt="" loading="lazy"></button></div><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="payments-kpi">
+  <div>
+    <div class="who">Weekly  ·  for the CEO, read on a phone</div>
+    <h2>Weekly payment trends</h2>
+    <div class="lbl">The problem</div>
+    <p>Payment numbers were seen one day at a time, with no sense of whether things were improving or getting worse.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>Total outstanding, dues over 180 days and sites with dues, each with its trend</li><li>Bills about to cross 180 days, so they are chased before they do</li><li>A region table with the change since last week, readable without zooming</li></ul>
+    
+  </div>
+  <div class="media"><div class="phone"><div class="scr"><button class="shot" data-tall aria-label="Open full size"><img src="img/payments_kpi-1-full.webp" data-full="img/payments_kpi-1-full.webp" width="1200" height="2220" alt="The weekly report as the CEO sees it on a phone" loading="lazy"></button></div></div><p class="cap">The weekly report as the CEO sees it on a phone</p><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="client">
+  <div>
+    <div class="who">For the CEO to share with key clients</div>
+    <h2>Client site dashboard</h2>
+    <div class="lbl">The problem</div>
+    <p>Key clients had no regular, simple view of the service at their site.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>One screen per site: vacancies and the plan to close them, training, night checks, feedback, issues and escalations</li><li>Detail views for training sessions and night checks</li><li>Built only from the site&#x27;s own records: a tile with no record says so instead of guessing</li></ul>
+    
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button class="shot" aria-label="Open full size"><img src="img/client-1-full.webp" data-full="img/client-1-full.webp" width="1800" height="1125" alt="The client&#x27;s one-screen view of their site" loading="lazy"></button></div><p class="cap">The client&#x27;s one-screen view of their site</p><div class="thumbs"><button aria-pressed="true" data-src="img/client-1-full.webp" data-full="img/client-1-full.webp" data-w="1800" data-h="1125" data-cap="The client&#x27;s one-screen view of their site" aria-label="Show: The client&#x27;s one-screen view of their site"><img src="img/client-1-full.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/client-2-full.webp" data-full="img/client-2-full.webp" data-w="1800" data-h="1125" data-cap="Training details: sessions, topics covered and photos (grey placeholders here)" aria-label="Show: Training details: sessions, topics covered and photos (grey placeholders here)"><img src="img/client-2-full.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/client-3-full.webp" data-full="img/client-3-full.webp" data-w="1800" data-h="1125" data-cap="Night check report: time on site, checks recorded and the photo record" aria-label="Show: Night check report: time on site, checks recorded and the photo record"><img src="img/client-3-full.webp" alt="" loading="lazy"></button></div><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="training">
+  <div>
+    <div class="who">Proposed for the CEO  ·  pilot in one region</div>
+    <h2>Training and site checks</h2>
+    <div class="lbl">The problem</div>
+    <p>Training and site check records sat in separate reports, so there was no view of which sites were covered and which were overdue.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>Training coverage by zone and site, with the largest sites still due</li><li>An activity register of every training visit and site check, with filters by date, zone and trainer</li><li>Fines and exceptions to review, with Excel and PDF downloads</li></ul>
+    
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button class="shot" aria-label="Open full size"><img src="img/training-1.webp" data-full="img/training-1-full.webp" width="1800" height="1125" alt="Training coverage: overdue sites, pace to month end, zones compared and topics covered" loading="lazy"></button></div><p class="cap">Training coverage: overdue sites, pace to month end, zones compared and topics covered</p><div class="thumbs"><button aria-pressed="true" data-src="img/training-1.webp" data-full="img/training-1-full.webp" data-w="1800" data-h="1125" data-cap="Training coverage: overdue sites, pace to month end, zones compared and topics covered" aria-label="Show: Training coverage: overdue sites, pace to month end, zones compared and topics covered"><img src="img/training-1.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/training-2.webp" data-full="img/training-2-full.webp" data-w="1800" data-h="1125" data-cap="Zone detail: pace to month end, the largest sites still due and each trainer&#x27;s daily visits" aria-label="Show: Zone detail: pace to month end, the largest sites still due and each trainer&#x27;s daily visits"><img src="img/training-2.webp" alt="" loading="lazy"></button><button aria-pressed="false" data-src="img/training-3.webp" data-full="img/training-3-full.webp" data-w="1800" data-h="1125" data-cap="Fines and exceptions, and the records the CRM team must fix" aria-label="Show: Fines and exceptions, and the records the CRM team must fix"><img src="img/training-3.webp" alt="" loading="lazy"></button></div><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="packman">
+  <div>
+    <div class="who">Daily  ·  for the CEO</div>
+    <h2>Client app attendance tracker</h2>
+    <div class="lbl">The problem</div>
+    <p>A client began paying only for shifts punched in on its own app, so every missed punch became a shift that would not be paid.</p>
+    <div class="lbl">What it shows</div>
+    <ul><li>Each day&#x27;s strength, split into punched in and not punched in</li><li>Every field officer&#x27;s stores, so the right person fixes the gap the same day</li><li>A day-by-day chart and a short list of who has not punched in</li></ul>
+    
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><button class="shot" aria-label="Open full size"><img src="img/packman-1-full.webp" data-full="img/packman-1-full.webp" width="1800" height="1012" alt="The daily picture: strength, punched in or not, each field officer&#x27;s stores, the trend by day and who has not punched in" loading="lazy"></button></div><p class="cap">The daily picture: strength, punched in or not, each field officer&#x27;s stores, the trend by day and who has not punched in</p><p class="zoom">Click the screen to see it full size.</p></div>
+</section>
+<section class="case" id="invoice-portal">
+  <div>
+    <div class="who">Live demo  ·  sample data</div>
+    <h2>Client invoice portal and automations</h2>
+    <div class="lbl">The problem</div>
+    <p>Payments, client feedback and attendance were followed up by hand.</p>
+    <div class="lbl">What it does</div>
+    <ul><li>One master dashboard for client invoices and payments</li><li>Automated client feedback by email</li><li>Automated attendance</li></ul>
+  </div>
+  <div class="media"><div class="window"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo"><p class="demo-url">client-invoice-portal.stalwartgroup.workers.dev</p><p class="demo-txt">The working portal, running on sample data.</p><a class="demo-btn" href="https://client-invoice-portal.stalwartgroup.workers.dev/master/dashboard" target="_blank" rel="noopener">Open the live demo</a></div></div></div>
+</section>
+  <footer><span>Every name and number on these pages is sample data. The layouts and features are the real ones.</span><span>Abhishek H G</span></footer>
+</main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Full-size screen">
+  <div class="lb-top"><span id="lbCap"></span><button id="lbClose" type="button">Close</button></div>
+  <div class="lb-sc"><img id="lbImg" alt=""></div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), lbClose=document.getElementById('lbClose'), last=null;
+  function open(src,cap,tall){last=document.activeElement;lbImg.src=src;lbImg.alt=cap;lbImg.className=tall?'tall':'';lbCap.textContent=cap;lb.hidden=false;lbClose.focus();document.body.style.overflow='hidden'}
+  function close(){lb.hidden=true;lbImg.src='';document.body.style.overflow='';if(last)last.focus()}
+  lbClose.addEventListener('click',close);
+  lb.addEventListener('click',function(ev){if(ev.target===lb||ev.target.classList.contains('lb-sc'))close()});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!lb.hidden)close()});
+  document.querySelectorAll('.case').forEach(function(c){
+    var main=c.querySelector('.shot'), img=main&&main.querySelector('img'), cap=c.querySelector('.cap');
+    if(main)main.addEventListener('click',function(){open(img.getAttribute('data-full')||img.getAttribute('src'),cap.textContent,main.hasAttribute('data-tall'))});
+    c.querySelectorAll('.thumbs button').forEach(function(b){
+      b.addEventListener('click',function(){
+        img.src=b.getAttribute('data-src');img.setAttribute('data-full',b.getAttribute('data-full'));img.alt=b.getAttribute('data-cap');cap.textContent=b.getAttribute('data-cap');
+        img.width=+b.getAttribute('data-w');img.height=+b.getAttribute('data-h');
+        if(b.hasAttribute('data-tall'))main.setAttribute('data-tall','');else main.removeAttribute('data-tall');
+        c.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
